@@ -109,7 +109,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
             <div class="flex items-center gap-4">
-                <a href="/" class="flex-shrink-0">
+                <a href="#home" class="flex-shrink-0">
                     <img
                             src="./az-university-of-wollongong-australia-uow-logo.png"
                             alt="University Logo"
@@ -139,7 +139,14 @@
             </div>
         </div>
     </div>
+
+    <div class="absolute bottom-0 left-0 w-full h-[3px] bg-white/10 dark:bg-white/5">
+        <div id="scroll-progress"
+             class="h-full w-0 bg-gradient-to-r from-accent-gold via-yellow-300 to-accent-gold shadow-[0_0_12px_rgba(255,215,0,0.45)] transition-[width] duration-150 ease-out rounded-r-full">
+        </div>
+    </div>
 </nav>
+
 <!-- Hero Section -->
 <section class="relative min-h-[85vh] flex items-center overflow-hidden" id="home">
     <div class="absolute inset-0 z-0">
@@ -260,8 +267,8 @@
         </div>
     </div>
 </section>
-<!-- About the Event Section -->
 
+<!-- About the Event Section -->
 <section class="py-8 bg-background-light dark:bg-background-dark reveal" id="about">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -629,7 +636,6 @@
     </div>
 </section>
 
-
 <!-- Why Choose UOW Section -->
 <section class="py-8 bg-primary text-white reveal" id="why-choose-uow-section-container">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -700,6 +706,7 @@
         </div>
     </div>
 </section>
+
 <!-- Study Programs Section -->
 <section class="py-8 bg-background-light dark:bg-background-dark reveal" id="programs">
 
@@ -1502,7 +1509,6 @@
 </section>
 
 <!-- Registration Form Section -->
-
 <section class="py-10 bg-primary text-white reveal" id="contact">
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2205,6 +2211,17 @@ focus:ring-accent-gold focus:border-accent-gold outline-none"/>
         revealElements.forEach(element => {
             revealObserver.observe(element);
         });
+    });
+</script>
+
+<script>
+    const progressBar = document.getElementById('scroll-progress');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = scrollPercent + '%';
     });
 </script>
 </body>
